@@ -17,13 +17,13 @@ If you want [publish to global namespace](https://github.com/uupaa/WebModule/wik
     - [MessagePassing#unregister](#messagepassingprototypeunregister) - Subscriber を抹消します
     - [MessagePassing#unregisterAll](#messagepassingprototypeunregisterall) - Subscriber を全て抹消します
 - Create Message
-    - [MessagePassing#to](#messagepassingprototypeto) - ユニキャスト/マルチキャスト用にメッセージの入れ物(Message)を作成します
+    - [MessagePassing#to](#messagepassingprototypeto) - ユニキャスト/マルチキャスト用にメッセージの入れ物(Message Object)を作成します
 - Send message
-    - [Message#send](#messageprototypesend) - Message を Subscriber に届けます(同期)
-    - [Message#post](#messageprototypepost) - Message を Subscriber に届けます(非同期)
+    - [Message#send](#messageprototypesend) - Message Object を Subscriber に届けます(同期)
+    - [Message#post](#messageprototypepost) - Message Object を Subscriber に届けます(非同期)
 - Broadcast Message
-    - [MessagePassing#send](#messagepassingprototypesend) - Message を作成せずに直接全ての Subscriber にブロードキャストします(同期)
-    - [MessagePassing#post](#messagepassingprototypepost) - Message を作成せずに直接全ての Subscriber にブロードキャストします(非同期)
+    - [MessagePassing#send](#messagepassingprototypesend) - Message Object を作成せずに直接全ての Subscriber にブロードキャストします(同期)
+    - [MessagePassing#post](#messagepassingprototypepost) - Message Object を作成せずに直接全ての Subscriber にブロードキャストします(非同期)
 
 
 ## MessagePassing.prototype.id
@@ -133,9 +133,9 @@ mp.unregisterAll(); // 全て抹消
 ## MessagePassing.prototype.to
 ## Message.prototype.to
 
-MessagePassing#to(**subscriber**:SubscriberObject = null, ...):Message は、Message オブジェクトを作成し、宛先に **subscriber** を設定します。
+MessagePassing#to(**subscriber**:SubscriberObject = null, ...):Message は、Message Object を作成し、宛先に **subscriber** を設定します。
 
-Message#to(**subscriber**:SubscriberObject = null, ...):Message は、宛先に **subscriber** を追加します。
+Message#to(**subscriber**:SubscriberObject = null, ...):Message は、Message Object に **subscriber** を追加します。
 
 - subscriber を省略した場合は、登録済みの全ての Subscriber を宛先に設定します(ブロードキャストします)
 - subscriber は `to(A, B, C)` のように複数指定できます。重複した場合は無視します
@@ -151,15 +151,15 @@ mp.register(Foo).register(Bar).register(Buz);
 
 上記のように `Foo`, `Bar`, `Buz` の3つの Subscriber が登録された状態で…
 
-1. `mp.to(Foo)` は `Foo` を宛先に設定した Message オブジェクトを返します
-2. `mp.to(Foo, Bar)` は `Foo`, `Bar` を宛先に設定した Message オブジェクトを返します。`mp.to(Foo).to(Bar)` と同じ結果になります
-3. `mp.to()` は `Foo`, `Bar`, `Buz` を宛先に設定した Message オブジェクトを返します
+1. `mp.to(Foo)` は `Foo` を宛先に設定した Message Object を返します
+2. `mp.to(Foo, Bar)` は `Foo`, `Bar` を宛先に設定した Message Object を返します。`mp.to(Foo).to(Bar)` と同じ結果になります
+3. `mp.to()` は `Foo`, `Bar`, `Buz` を宛先に設定した Message Object を返します
 
 
 ## MessagePassing.prototype.send
 ## Message.prototype.send
 
-Message#send(**selector**:String, **arg**:Any = null, ...):AnyObject はMessageの宛先に指定されている Subscriber の inbox を呼び出し、inbox の戻り値を返します。
+Message#send(**selector**:String, **arg**:Any = null, ...):AnyObject は Message Object の宛先に指定されている Subscriber の inbox を呼び出し、inbox の戻り値を返します。
 
 - register(, **allowSelectors**) と **selector** が違っている場合は、inbox を呼び出しません
 
