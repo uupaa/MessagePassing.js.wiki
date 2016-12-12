@@ -73,7 +73,7 @@ var msg = mp.to(A, b);               // 2. 宛先(A, B)が書かれたメッセ�
 var result = msg.send("Hello");      //    Message Object(selector:Hello)を送ります
 
                                      // 3. 戻り値を取り出します
-result.length === 2 // -> true       //    result には A.inbox() と B.inbox() の戻り値が格納されています
+result.length    // -> 2             //    result には A.inbox() と B.inbox() の戻り値が格納されています
 result[0       ] // -> "Hello World" //    添字を使い戻り値を呼び出し順に取り出す事ができます
 result[1       ] // -> "Hello World"
 result[mp.id(A)] // -> "Hello World" //    mp.id(...) を使い名前付きで戻り値を取り出す事もできます
@@ -97,6 +97,3 @@ MessagePassing.js には 以下の機能があります
 
 - Subscriber のグループ化やトピックといった機能はありません
 - メッセージのキュー(Queue)はありません
-
-
-
