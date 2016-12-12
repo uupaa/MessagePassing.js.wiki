@@ -50,14 +50,14 @@ MessagePassing.js は郵便配達の流れを模倣したAPIセットで構成�
 
 // Subscriber Object
 var A = {
-    inbox: function(selector, arg1, arg2) { // 3. メッセージ(selector:Hello)が個人の郵便受けに届きます
+    inbox: function(selector, arg1, arg2) { // 3. Message Object(selector:Hello)が個人の郵便受けに届きます
         return selector + " World";         //    戻り値は "Hello World" です
     }
 };
 
 // Subscriber Class
 class B {
-    inbox(selector, arg1, arg2) {           // 3. メッセージ(selector:Hello)が個人の郵便受けに届きます
+    inbox(selector, arg1, arg2) {           // 3. Message Object(selector:Hello)が個人の郵便受けに届きます
         return selector + " World";         //    戻り値は "Hello World" です
     }
 }
@@ -65,11 +65,12 @@ class B {
 var b = new B();
 
 var mp = new MessagePassing();              // 1. MessagePassing のインスタンスを作成し...
-mp.register(A, "Hello");                    //    Subscriber A, B を登録します
-mp.register(b, "Hello");                    //    A と B にはメッセージ(selector:Hello)を受け取る能力があります
+mp.register(A, "Hello");                    //    Subscriber A, B を登録します。
+mp.register(b, "Hello");                    //    A と B には selector:Hello が指定された
+                                            //    Message Object を受け取る能力がある事を表明します
 
 var msg = mp.to(A, b);                      // 2. 宛先(A, B)が書かれたメッセージを用意し...
-var result = msg.send("Hello");             //    メッセージ(selector:Hello)を送ります
+var result = msg.send("Hello");             //    Message Object(selector:Hello)を送ります
 
                                             // 3. 戻り値を取り出します
 result.length === 2 // -> true              //    result には A.inbox() と B.inbox() の戻り値が格納されています
