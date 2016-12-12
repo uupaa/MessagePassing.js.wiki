@@ -45,37 +45,37 @@ MessagePassing.js は郵便配達の流れを模倣したAPIセットで構成�
     - inbox の戻り値を受け取り、メッセージの送信元に返す事ができます
 
 ```js
-// まずは、Subscriber(メッセージを受け取るオブジェクト)を用意します。
-// Subscriber には inbox メソッドを持つ Object か inbox メソッドを持つ Class のインスタンスを指定します。
+// まずは、Subscriber(メッセージを受け取るオブジェクト)を用意します
+// Subscriber には inbox メソッドを持つ Object か Class のインスタンスを指定します
 
 // Subscriber Object
 var A = {
-    inbox: function(selector, arg1, arg2) {     // 3. メッセージ(Hello)が個人の郵便受けに届きます
+    inbox: function(selector, arg1, arg2) { // 3. メッセージ(Hello)が個人の郵便受けに届きます
         return "World";
     }
 };
 
 // Subscriber Class
 class B() {
-    inbox(selector, arg1, arg2) {               // 3. メッセージ(Hello)が個人の郵便受けに届きます
+    inbox(selector, arg1, arg2) {           // 3. メッセージ(Hello)が個人の郵便受けに届きます
         return "World";
     }
 }
 
 var b = new B();
 
-var mp = new MessagePassing();                  // 1. MessagePassing のインスタンスを作成し...
-mp.register(A, "Hello");                        //    Subscriber A, B を登録します
+var mp = new MessagePassing();              // 1. MessagePassing のインスタンスを作成し...
+mp.register(A, "Hello");                    //    Subscriber A, B を登録します
 mp.register(b, "Hello");
 
-var msg = mp.to();                              // 2. 宛先(A B)が書かれたメッセージを用意し...
-var result = msg.send("hello");                 //    メッセージ("Hello")を送ります
+var msg = mp.to();                          // 2. 宛先(A, B)が書かれたメッセージを用意し...
+var result = msg.send("hello");             //    メッセージ("Hello")を送ります
 
-result[ mp.id(A) ]  // -> "Hello World"         // 3. 戻り値を取り出します
-result[ mp.id(b) ]  // -> "Hello World"
-result[ 0        ]  // -> "Hello World"
+result[ mp.id(A) ]  // -> "Hello World"     // 3. 戻り値を取り出します
+result[ mp.id(b) ]  // -> "Hello World"     //    mp.id(...) を使うことで名前付きで取り出す事ができます
+result[ 0        ]  // -> "Hello World"     //    Arrayの添字を使い結果を呼び出し順に取り出す事もできます
 result[ 1        ]  // -> "Hello World"
-result.length === 2 // -> true
+result.length === 2 // -> true              //    2つの Subscriber (A, B) から戻り値を受け取りました
 ```
 
 
@@ -95,4 +95,5 @@ MessagePassing.js には 以下の機能があります
 
 - Subscriber のグループ化やトピックといった機能はありません
 - メッセージのキュー(Queue)はありません
+
 
