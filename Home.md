@@ -64,9 +64,8 @@ class B() {
 
 var b = new B();
 
-var mp = new MessagePassing();                  // MessagePassing のシステムを構築します
-
-mp.register(A, "Hello");                        // 1. 郵便局に受取人(Subscriber A, B)の住所を登録します
+var mp = new MessagePassing();                  // 1. MessagePassing のインスタンスを作成し...
+mp.register(A, "Hello");                        //    Subscriber A, B を登録します
 mp.register(b, "Hello");
 
 var msg = mp.to();                              // 2. 宛先(A B)が書かれたメッセージを用意し...
